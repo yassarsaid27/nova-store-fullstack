@@ -5,11 +5,12 @@ import crypto from 'crypto'
 import { fileURLToPath } from 'url'
 
 const dir = path.dirname(fileURLToPath(import.meta.url))
-const DATA_DIR = path.join(dir, 'data')
+// على Vercel نظام الملفات للقراءة فقط ما عدا /tmp
+const DATA_DIR = process.env.NOVA_DATA_DIR || (process.env.VERCEL ? '/tmp/nova-data' : path.join(dir, 'data'))
 const DB_FILE = path.join(DATA_DIR, 'db.json')
 fs.mkdirSync(DATA_DIR, { recursive: true })
 
-const products = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'products.json'), 'utf8'))
+const products = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'products.json'), 'utf8'))
 const productById = new Map(products.map((p) => [p.id, p]))
 
 const db = fs.existsSync(DB_FILE) ? JSON.parse(fs.readFileSync(DB_FILE, 'utf8')) : {}
@@ -213,4 +214,6 @@ app.use((err, req, res, next) => {
 })
 
 const PORT = process.env.PORT || 3000
-app.listen(PORT, () => console.log(`Nova API running on http://localhost:${PORT}`))
+if (!process.env.VERCEL) app.listen(PORT, () => console.log(`Nova API running on http://localhost:${PORT}`))
+
+export default app
