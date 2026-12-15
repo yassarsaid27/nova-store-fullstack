@@ -2,6 +2,8 @@
 
 **ديمو مباشر:** https://nova-store-fullstack.vercel.app
 
+**فيديو الديمو:** [Demo video (MP4)](demo/9-nova-store-demo.mp4)
+
 النسخة الكاملة بتضيف التسجيل والدخول، وسلة ومفضلة محفوظة على السيرفر، وإتمام الطلب عن طريق الـAPI.
 
 **My contribution:** I was responsible for the frontend, including building the product cards that display each product’s image and price.
