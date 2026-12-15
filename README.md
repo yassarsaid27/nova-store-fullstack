@@ -4,6 +4,8 @@
 
 النسخة الكاملة بتضيف التسجيل والدخول، وسلة ومفضلة محفوظة على السيرفر، وإتمام الطلب عن طريق الـAPI.
 
+**My contribution:** I was responsible for the frontend, including building the product cards that display each product’s image and price.
+
 متجر إلكتروني عربي (RTL) بواجهة React + Vite وباك إند Express.
 
 ## التشغيل أثناء التطوير
